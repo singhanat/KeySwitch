@@ -10,8 +10,6 @@ and focuses on speed, reliability, and minimal system impact.
 
 Implemented using **AutoHotkey v2**.
 
----
-
 ## Key Features
 - Thai ↔ English conversion (Thai Kedmanee layout)
 - Single hotkey correction (**Shift + Backspace**)
@@ -19,14 +17,10 @@ Implemented using **AutoHotkey v2**.
 - No UI, runs silently in the system tray
 - Minimal, fast, and easy to extend
 
----
-
 ## Requirements
 - Windows 10 / Windows 11
 - AutoHotkey v2  
   https://www.autohotkey.com/
-
----
 
 ## Usage
 **Hotkey:**  
@@ -34,8 +28,6 @@ Implemented using **AutoHotkey v2**.
 
 - Converts selected text
 - Or converts the previous word if nothing is selected
-
----
 
 ## Compile to EXE
 Right-click the `.ahk` file and choose:
@@ -46,8 +38,6 @@ Compile Script
 
 The generated `.exe` can run without AutoHotkey installed.
 
----
-
 ## Run at Startup
 1. Press `Win + R`
 2. Type:
@@ -55,8 +45,6 @@ The generated `.exe` can run without AutoHotkey installed.
    shell:startup
    ```
 3. Place the `.ahk` or `.exe` file into the Startup folder
-
----
 
 ## License (MIT)
 
@@ -71,9 +59,7 @@ This project is licensed under the **MIT License**.
 ### Full license text:
 See the `LICENSE` file for the complete and legally binding MIT License text.
 
----
-
-## 🙌 Notes
+## Notes
 - Supports **Thai Kedmanee keyboard layout**
 - Pattachote layout is not supported (yet)
 - This is a focused utility project — simple by design
