@@ -1,48 +1,21 @@
 # KeySwitch TH-EN
-### Lightweight Thai–English Keyboard Layout Converter for Windows
+Lightweight Thai–English Keyboard Layout Converter for Windows
 
-KeySwitch TH-EN is a lightweight Windows utility designed to instantly fix
-mistyped Thai–English text caused by using the wrong keyboard layout.
+KeySwitch TH-EN is a minimal Windows utility for instantly fixing mistyped
+Thai–English text caused by using the wrong keyboard layout.
 
-It allows users to correct text with a single keyboard shortcut, without retyping
-or manually switching input languages. The tool runs silently in the background
-and focuses on speed, reliability, and minimal system impact.
-
-Implemented using AutoHotkey v2.
-
----
-
-## Key Features
-- Thai ↔ English conversion (Thai Kedmanee layout)
-- Single hotkey correction
+## Features
+- Thai ↔ English conversion (Kedmanee)
+- Single hotkey: Shift + Backspace
 - Works across most Windows applications
-- No UI, runs in system tray
-- Minimal and easy to extend
-
----
+- Runs silently in the system tray
 
 ## Requirements
 - Windows 10 / 11
-- AutoHotkey v2 (https://www.autohotkey.com)
-
----
+- AutoHotkey v2
 
 ## Usage
-Hotkey:
-Shift + Backspace
+Type text with the wrong layout, then press **Shift + Backspace**.
 
-- Converts selected text
-- Or converts the previous word if nothing is selected
-
----
-
-## Compile to EXE
-Right-click the .ahk file and choose "Compile Script".
-
----
-
-## Run at Startup
-Press Win+R → shell:startup  
-Place the .ahk or .exe file in the Startup folder.
-
----
+## License
+MIT License
