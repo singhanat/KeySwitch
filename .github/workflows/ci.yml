@@ -13,7 +13,7 @@ on:
 
 jobs:
   build:
-    runs-on: self-hosted, Windows, AutoHotKeys
+    runs-on: [self-hosted, Windows, AutoHotKeys]
     steps:
       - uses: actions/checkout@v4
 
@@ -39,7 +39,7 @@ jobs:
           retention-days: 1
 
   unit-test:
-    runs-on: self-hosted, Windows, AutoHotKeys
+    runs-on: [self-hosted, Windows, AutoHotKeys]
     needs: build
     steps:
       - uses: actions/checkout@v4
@@ -52,7 +52,7 @@ jobs:
           if %errorlevel% neq 0 exit /b %errorlevel%
 
   release:
-    runs-on: self-hosted, Windows, AutoHotKeys
+    runs-on: [self-hosted, Windows, AutoHotKeys]
     needs: unit-test
     if: github.event_name == 'workflow_dispatch'
     steps:
