@@ -15,7 +15,7 @@ RunTest(ConvertLayout("abc"), "ฟิแ", "Basic EN to TH")
 RunTest(ConvertLayout("test"), "ะำหะ", "Word EN to TH")
 RunTest(ConvertLayout("ABC"), "ฤฺฉ", "Uppercase EN to TH")
 RunTest(ConvertLayout("white space"), "ไ้ระำ หยฟแำ", "White space test")
-RunTest(ConvertLayout("abc"), "WRONG", "Intentional Fail Test") ; อันนี้จะทำให้ Exit 1
+; RunTest(ConvertLayout("abc"), "WRONG", "Intentional Fail Test") ; อันนี้จะทำให้ Exit 1
 
 ; --- สรุปผล ---
 summary := "`nTotal test: " total "`nPass test: " pass "`nFail test: " (total - pass) "`n"
