@@ -66,23 +66,12 @@ jobs:
           name: ahk-exe
           path: build
 
-      - name: Set version
-        id: versioning
+      - name: Create Release and Tag
         shell: cmd
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          echo version=${{ github.event.inputs.version }} >> %GITHUB_OUTPUT%
-
-      - name: Create Tag and Push
-        shell: cmd
-        run: |
-          git config user.name "github-actions"
-          git config user.email "actions@github.com"
-          git tag ${{ steps.versioning.outputs.version }}
-          git push origin ${{ steps.versioning.outputs.version }}
-
-      - name: Create Release
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: ${{ steps.versioning.outputs.version }}
-          files: build/script.exe
-          token: ${{ secrets.GITHUB_TOKEN }}
+          gh release create ${{ github.event.inputs.version }} build\script.exe ^
+            --target main ^
+            --title "Release ${{ github.event.inputs.version }}" ^
+            --generate-notes
