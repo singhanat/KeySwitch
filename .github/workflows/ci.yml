@@ -1,0 +1,89 @@
+name: AutoHotkey CI/CD
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Manual version (ex: v1.2.0)"
+        required: true
+
+jobs:
+  build:
+    runs-on: self-hosted
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Compile Script
+        shell: cmd
+        run: |
+          if not exist build mkdir build
+          "C:\Program Files\AutoHotkey\Compiler\Ahk2Exe.exe" ^
+            /in src\keyswitch-th-en.ahk ^
+            /out build\script.exe ^
+            /base "C:\Program Files\AutoHotkey\v2\AutoHotkey64.exe"
+          
+          if not exist build\script.exe (
+            echo COMPILATION FAILED: Output file not found.
+            exit /b 1
+          )
+
+      - name: Upload EXE
+        uses: actions/upload-artifact@v4
+        with:
+          name: ahk-exe
+          path: build/script.exe
+          retention-days: 1
+
+  unit-test:
+    runs-on: self-hosted
+    needs: build
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run Unit Tests
+        shell: cmd
+        run: |
+          start /wait "" "C:\Program Files\AutoHotkey\v2\AutoHotkey64.exe" /ErrorStdOut tests\test.ahk
+          echo Test finished with Exit Code: %errorlevel%
+          if %errorlevel% neq 0 exit /b %errorlevel%
+
+  release:
+    runs-on: self-hosted
+    needs: unit-test
+    if: github.event_name == 'workflow_dispatch'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Download EXE
+        uses: actions/download-artifact@v4
+        with:
+          name: ahk-exe
+          path: build
+
+      - name: Set version
+        id: versioning
+        shell: cmd
+        run: |
+          :: แก้ไข syntax การดึงค่าจาก github input
+          echo version=${{ github.event.inputs.version }} >> %GITHUB_OUTPUT%
+
+      - name: Create Tag and Push
+        shell: cmd
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git tag ${{ steps.versioning.outputs.version }}
+          git push origin ${{ steps.versioning.outputs.version }}
+
+      - name: Create Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.versioning.outputs.version }}
+          files: build/script.exe
+          token: ${{ secrets.GITHUB_TOKEN }}
